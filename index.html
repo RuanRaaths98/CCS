@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Consultant Solutions | Labour Law &amp; HR Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d1b2a;
+      --navy-mid:   #162336;
+      --navy-light: #1f3148;
+      --gold:       #c49a3c;
+      --gold-light: #ddb96a;
+      --gold-pale:  #f0dfa8;
+      --cream:      #f5ede0;
+      --warm-white: #faf6f1;
+      --text-dark:  #1c1c1c;
+      --text-mid:   #4a4844;
+      --text-muted: #7a7570;
+      --border:     rgba(196,154,60,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(13,27,42,0.97);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo span:first-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-logo span:last-child {
+      font-size: 0.65rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      font-size: 0.78rem !important;
+      font-weight: 500 !important;
+      color: var(--gold) !important;
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      transition: background 0.25s ease, color 0.25s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--navy) !important;
+    }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100dvh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 46%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-texture {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 60% 70% at 70% 50%, rgba(196,154,60,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(196,154,60,0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(196,154,60,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,154,60,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      padding: 10rem 3rem 6rem 8vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5.25rem);
+      font-weight: 600;
+      line-height: 1.07;
+      color: var(--warm-white);
+      margin-bottom: 1.5rem;
+      max-width: 14ch;
+    }
+
+    .hero-heading em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(245,237,224,0.65);
+      line-height: 1.75;
+      max-width: 44ch;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.25rem;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid rgba(245,237,224,0.25);
+      color: rgba(245,237,224,0.8);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.25rem;
+      border-radius: 2px;
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(196,154,60,0.2);
+    }
+
+    .stat-item {}
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: rgba(245,237,224,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.35rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .hero-image-frame {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: -2rem; right: -1rem;
+    }
+
+    .hero-image-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, var(--navy) 0%, rgba(13,27,42,0.7) 28%, transparent 60%),
+        linear-gradient(to bottom, rgba(13,27,42,0.35) 0%, transparent 25%, transparent 75%, rgba(13,27,42,0.5) 100%);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 5rem;
+      left: 2rem;
+      background: rgba(13,27,42,0.9);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.25rem 1.5rem;
+      backdrop-filter: blur(8px);
+      max-width: 240px;
+      z-index: 3;
+    }
+
+    .hero-badge-icon {
+      width: 2rem;
+      height: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--gold);
+    }
+
+    .hero-badge p {
+      font-size: 0.78rem;
+      color: rgba(245,237,224,0.7);
+      line-height: 1.5;
+    }
+
+    .hero-badge strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* ─── TICKER ──────────────────────────────────────────── */
+    .ticker-bar {
+      background: var(--gold);
+      padding: 0.75rem 0;
+      overflow: hidden;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 3rem;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .ticker-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--navy-mid);
+      border-radius: 50%;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION COMMONS ─────────────────────────────────── */
+    section { padding: 7rem 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--text-dark);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ─── SERVICES ────────────────────────────────────────── */
+    .services {
+      background: var(--warm-white);
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+      align-items: end;
+    }
+
+    .services-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.8;
+      max-width: 44ch;
+    }
+
+    .services-bento {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border: 1px solid rgba(196,154,60,0.15);
+      border-radius: 4px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(13,27,42,0.1);
+    }
+
+    .service-card.featured {
+      grid-row: span 2;
+      background: var(--navy);
+      border-color: var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .service-card.featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 60%;
+      background: linear-gradient(180deg, transparent 0%, var(--navy) 100%);
+      z-index: 1;
+    }
+
+    .service-bg-img {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 55%;
+      z-index: 0;
+    }
+
+    .service-bg-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: brightness(0.4) saturate(0.5) sepia(0.4);
+    }
+
+    .service-card.featured .service-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .service-card.featured .service-number { color: var(--gold-light); }
+
+    .service-icon {
+      width: 2rem;
+      height: 2rem;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card.featured .service-icon { color: var(--gold-light); }
+
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .service-card.featured .service-title { color: var(--warm-white); }
+
+    .service-desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    .service-card.featured .service-desc { color: rgba(245,237,224,0.65); }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+      background: rgba(196,154,60,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(196,154,60,0.25);
+    }
+
+    .service-card.featured .tag {
+      background: rgba(196,154,60,0.15);
+      color: var(--gold-light);
+      border-color: rgba(196,154,60,0.3);
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────────── */
+    .about {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -20%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,154,60,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-image-wrap {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      display: block;
+      filter: brightness(0.55) saturate(0.55) sepia(0.35);
+    }
+
+    .about-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .about-accent-box {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 160px;
+      height: 160px;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .about-credential {
+      position: absolute;
+      top: 1.5rem;
+      left: -1.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .about-credential p {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .about-content {}
+
+    .about-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--warm-white);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(245,237,224,0.65);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: rgba(245,237,224,0.75);
+      font-weight: 300;
+    }
+
+    .about-list li::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 0.55em;
+      flex-shrink: 0;
+    }
+
+    /* ─── WHY SECTION ─────────────────────────────────────── */
+    .why {
+      background: var(--warm-white);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .why-sticky {
+      position: sticky;
+      top: 8rem;
+    }
+
+    .why-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-top: 1.5rem;
+    }
+
+    .why-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .feature-row {
+      display: flex;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(196,154,60,0.12);
+      align-items: flex-start;
+      transition: background 0.2s ease;
+    }
+
+    .feature-row:first-child { border-top: 1px solid rgba(196,154,60,0.12); }
+
+    .feature-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: rgba(196,154,60,0.25);
+      line-height: 1;
+      min-width: 2.5rem;
+      padding-top: 0.2rem;
+    }
+
+    .feature-body {}
+
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    /* ─── PROCESS ─────────────────────────────────────────── */
+    .process {
+      background: var(--cream);
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .process-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      filter: brightness(0.12) saturate(0.4) sepia(0.5);
+    }
+
+    .process-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(240,232,218,0.92) 0%, rgba(240,232,218,0.85) 100%);
+    }
+
+    .process .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .process-header .section-label {
+      justify-content: center;
+    }
+
+    .process-header .section-label::before { display: none; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(196,154,60,0.2) 100%);
+    }
+
+    .process-step {
+      padding: 0 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .step-dot {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-dot svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--gold);
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ─── CONTACT ─────────────────────────────────────────── */
+    .contact {
+      background: var(--navy);
+      padding: 7rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::after {
+      content: '"';
+      position: absolute;
+      right: 4rem;
+      top: -2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20rem;
+      color: rgba(196,154,60,0.05);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 0;
+      align-items: start;
+    }
+
+    .contact-divider {
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    .contact-left {
+      padding-right: 5rem;
+    }
+
+    .contact-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 600;
+      color: var(--warm-white);
+      line-height: 1.12;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .contact-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(245,237,224,0.6);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-icon-wrap {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: rgba(196,154,60,0.12);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon-wrap svg {
+      width: 1rem;
+      height: 1rem;
+      color: var(--gold);
+    }
+
+    .contact-item-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-item-label {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.4);
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--cream);
+      font-weight: 400;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-item-value:hover { color: var(--gold-light); }
+
+    .contact-right {
+      padding-left: 5rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-label {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.45);
+    }
+
+    .form-input,
+    .form-textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(196,154,60,0.2);
+      border-radius: 2px;
+      padding: 0.85rem 1rem;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      transition: border-color 0.25s ease, background 0.25s ease;
+      outline: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(245,237,224,0.2);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--gold);
+      background: rgba(196,154,60,0.06);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+      align-self: flex-start;
+    }
+
+    .form-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .form-submit svg {
+      width: 1rem;
+      height: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .form-submit:hover svg { transform: translateX(4px); }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--navy-mid);
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(245,237,224,0.35);
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(245,237,224,0.35);
+    }
+
+    /* ─── SCROLL REVEAL ───────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    .service-bg-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.35) saturate(0.6) sepia(0.3);
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      display: block;
+      filter: brightness(0.88) saturate(0.7);
+    }
+
+    /* ─── MOBILE ──────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-content { padding: 8rem 1.5rem 5rem; }
+      .hero-stats { gap: 1.5rem; }
+      .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+      .services-bento { grid-template-columns: 1fr; }
+      .service-card.featured { grid-row: span 1; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { display: none; }
+      .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .why-sticky { position: static; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-divider { display: none; }
+      .contact-left { padding-right: 0; margin-bottom: 3rem; }
+      .contact-right { padding-left: 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .container { padding: 0 1.5rem; }
+      section { padding: 5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <span>Company Consultant</span>
+      <span>Solutions</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-texture"></div>
+    <div class="hero-grid-lines"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Labour Law &amp; HR Specialists</p>
+
+      <h1 class="hero-heading">
+        Protecting Your Business,<br>
+        <em>One Case at a Time.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Expert labour law advisory, outsourced HR support, and CCMA representation for South African employers who need clear answers and confident guidance.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book a Consultation</a>
+        <a href="#services" class="btn-ghost">Our Services</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">CCMA</div>
+          <div class="stat-label">Commissioned</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">PMB</div>
+          <div class="stat-label">Based in KZN</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">LRA</div>
+          <div class="stat-label">Compliant Advice</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-frame">
+        <video autoplay loop muted playsinline>
+          <source src="assets/freepik_start-image-the-baton-sho_2823309429.mp4" type="video/mp4">
+        </video>
+        <div class="hero-image-overlay"></div>
+      </div>
+      <div class="hero-badge">
+        <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 1l2.09 6.26L20 9.27l-5 4.87 1.18 6.88L12 17.77l-4.18 3.25L9 14.14 4 9.27l5.91-2.01L12 1z"/>
+        </svg>
+        <p><strong>Part-Time CCMA Commissioner</strong><br>Bringing insider expertise to every dispute.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span>Labour Law Advisory</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>CCMA Representation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Outsourced HR Support</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Industrial Relations</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Disciplinary Procedures</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Employment Contracts</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Conciliation &amp; Arbitration</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Labour Law Advisory</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>CCMA Representation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Outsourced HR Support</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Industrial Relations</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Disciplinary Procedures</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Employment Contracts</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Conciliation &amp; Arbitration</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div class="reveal">
+          <p class="section-label">What We Do</p>
+          <h2 class="section-title">Practical Support<br>for <em>Every Stage</em></h2>
+        </div>
+        <p class="services-intro reveal reveal-delay-2">
+          Labour disputes, HR challenges, and CCMA proceedings can derail even the best-run businesses. We give employers in KwaZulu-Natal the knowledge and hands-on support to handle these matters correctly, fairly, and without unnecessary risk.
+        </p>
+      </div>
+
+      <div class="services-bento">
+
+        <!-- Featured Card -->
+        <div class="service-card featured reveal">
+          <div class="service-bg-img">
+            <img src="assets/legal-counsel-is-discussing-law-concept-legal-justice.jpg" alt="Labour Law Consultation">
+          </div>
+          <div class="service-content">
+            <p class="service-number">01</p>
+            <h3 class="service-title">Labour Law<br>Advisory</h3>
+            <p class="service-desc">
+              South Africa's labour legislation is detailed and constantly evolving. We provide clear, practical guidance on the Labour Relations Act, Basic Conditions of Employment Act, and disciplinary procedures so your business stays compliant and your decisions hold up to scrutiny.
+            </p>
+            <div class="service-tags">
+              <span class="tag">LRA Compliance</span>
+              <span class="tag">BCEA</span>
+              <span class="tag">Dismissals</span>
+              <span class="tag">Contracts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CCMA Card -->
+        <div class="service-card reveal reveal-delay-1">
+          <p class="service-number">02</p>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 6h18M3 12h18M3 18h12"/>
+            <circle cx="19" cy="18" r="3"/>
+          </svg>
+          <h3 class="service-title">CCMA Commissioning</h3>
+          <p class="service-desc">
+            As a part-time CCMA Commissioner, Michelle brings first-hand knowledge of how proceedings are run, what commissioners look for, and how to present your case with confidence. From conciliation to arbitration, your matter is handled by someone who knows both sides of the table.
+          </p>
+          <div class="service-tags">
+            <span class="tag">Conciliation</span>
+            <span class="tag">Arbitration</span>
+          </div>
+        </div>
+
+        <!-- HR/IR Card -->
+        <div class="service-card reveal reveal-delay-2">
+          <p class="service-number">03</p>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <h3 class="service-title">Outsourced HR &amp; IR Support</h3>
+          <p class="service-desc">
+            Not every business needs a full-time HR department. We step in as your dedicated HR and Industrial Relations partner, managing disputes, policies, and employee matters so you can focus on running your business.
+          </p>
+          <div class="service-tags">
+            <span class="tag">HR Management</span>
+            <span class="tag">IR Support</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-image-wrap">
+            <img src="assets/drawing-about-legal-profession.jpg" alt="Lady Justice">
+          </div>
+          <div class="about-accent-box"></div>
+          <div class="about-credential">
+            <p>Part-Time CCMA<br>Commissioner</p>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <p class="section-label reveal">About Michelle</p>
+          <h2 class="about-title reveal reveal-delay-1">Experienced.<br><em>Practical.</em><br>On Your Side.</h2>
+
+          <p class="about-text reveal reveal-delay-2">
+            Michelle is a seasoned labour law practitioner and part-time CCMA Commissioner based in Pietermaritzburg, KwaZulu-Natal. With years of hands-on experience across multiple industries, she has seen how labour disputes unfold from every angle.
+          </p>
+          <p class="about-text reveal reveal-delay-2">
+            Her dual role as both a practitioner and a CCMA Commissioner gives her a rare perspective that most HR consultants simply do not have. She understands what commissioners consider, what procedural gaps can cost you, and how to position your business for the best possible outcome.
+          </p>
+
+          <ul class="about-list reveal reveal-delay-3">
+            <li>Part-time commissioned CCMA Commissioner with active caseload experience</li>
+            <li>Specialist in the Labour Relations Act and Basic Conditions of Employment Act</li>
+            <li>Trusted by small to medium businesses across KwaZulu-Natal</li>
+            <li>Practical, no-nonsense advice focused on outcomes, not jargon</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-sticky">
+          <p class="section-label reveal">Why Choose Us</p>
+          <h2 class="section-title reveal reveal-delay-1">The Difference<br><em>Matters</em></h2>
+          <p class="why-sub reveal reveal-delay-2">
+            There is no shortage of HR consultants. But very few bring CCMA commissioner experience, deep labour law knowledge, and a genuine commitment to your business all at once.
+          </p>
+        </div>
+
+        <div class="why-features">
+          <div class="feature-row reveal">
+            <div class="feature-num">01</div>
+            <div class="feature-body">
+              <h3 class="feature-title">CCMA Insider Knowledge</h3>
+              <p class="feature-desc">As a part-time CCMA Commissioner, Michelle knows exactly how hearings are conducted, what commissioners prioritise, and where employers typically go wrong. That knowledge is yours to use.</p>
+            </div>
+          </div>
+
+          <div class="feature-row reveal reveal-delay-1">
+            <div class="feature-num">02</div>
+            <div class="feature-body">
+              <h3 class="feature-title">Advice That Holds Up</h3>
+              <p class="feature-desc">Every recommendation we make is grounded in current legislation and tested against real-world proceedings. No guesswork, no generic templates. Guidance that protects you when it counts.</p>
+            </div>
+          </div>
+
+          <div class="feature-row reveal reveal-delay-2">
+            <div class="feature-num">03</div>
+            <div class="feature-body">
+              <h3 class="feature-title">Flexible &amp; Responsive</h3>
+              <p class="feature-desc">Labour matters rarely wait for business hours. We provide outsourced HR and IR support that adapts to your schedule and your business size, without the overhead of a full-time department.</p>
+            </div>
+          </div>
+
+          <div class="feature-row reveal reveal-delay-3">
+            <div class="feature-num">04</div>
+            <div class="feature-body">
+              <h3 class="feature-title">Straight Talk, No Jargon</h3>
+              <p class="feature-desc">We translate complex labour law into clear action steps. You will always understand your position, your options, and the likely outcome before making any decision.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="process-bg">
+      <img src="assets/grey-marble-column-details-building.jpg" alt="">
+    </div>
+    <div class="container">
+      <div class="process-header">
+        <p class="section-label reveal">How It Works</p>
+        <h2 class="section-title reveal reveal-delay-1">Simple Steps<br>to <em>Clear Resolution</em></h2>
+      </div>
+
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-dot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8 9a16 16 0 0 0 7 7l.36-.36a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 18v3z"/>
+            </svg>
+          </div>
+          <h4 class="step-title">Initial Consultation</h4>
+          <p class="step-desc">Tell us about your situation. We listen, assess, and give you an honest overview of where you stand.</p>
+        </div>
+
+        <div class="process-step reveal reveal-delay-1">
+          <div class="step-dot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h4 class="step-title">Strategy &amp; Planning</h4>
+          <p class="step-desc">We map out the correct procedure, identify risks, and prepare all required documentation for your specific matter.</p>
+        </div>
+
+        <div class="process-step reveal reveal-delay-2">
+          <div class="step-dot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h4 class="step-title">Active Representation</h4>
+          <p class="step-desc">Whether at the CCMA or across your HR operations, we handle the process on your behalf with professionalism and precision.</p>
+        </div>
+
+        <div class="process-step reveal reveal-delay-3">
+          <div class="step-dot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z"/><path d="M8 12l3 3 5-5"/>
+            </svg>
+          </div>
+          <h4 class="step-title">Resolution &amp; Follow-Up</h4>
+          <p class="step-desc">We see matters through to resolution and provide guidance on preventing the same issues from arising again.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-left">
+          <p class="section-label reveal">Get in Touch</p>
+          <h2 class="contact-title reveal reveal-delay-1">
+            Let's Talk<br>About Your<br><em>Situation.</em>
+          </h2>
+          <p class="contact-sub reveal reveal-delay-2">
+            No obligation, no jargon. Just a clear conversation about where you stand and what your options are. Reach out today.
+          </p>
+
+          <div class="contact-details reveal reveal-delay-3">
+            <div class="contact-item">
+              <div class="contact-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8 9a16 16 0 0 0 7 7l.36-.36a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 18v3z"/>
+                </svg>
+              </div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Phone</span>
+                <a href="tel:0780450402" class="contact-item-value">078 045 0402</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Email</span>
+                <a href="mailto:ccsolutionspmb@gmail.com" class="contact-item-value">ccsolutionspmb@gmail.com</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="contact-divider"></div>
+
+        <div class="contact-right reveal reveal-delay-2">
+          <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-input" placeholder="Your first name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" placeholder="Your last name" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-input" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="Your contact number">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">How Can We Help?</label>
+              <textarea class="form-textarea" placeholder="Briefly describe your situation or the service you need..." required></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">
+              Send Message
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-name">Company Consultant Solutions</div>
+      <div class="footer-tagline">Labour Law. HR Support. CCMA Representation.</div>
+    </div>
+    <p class="footer-copy">
+      &copy; 2024 Company Consultant Solutions. Pietermaritzburg, KwaZulu-Natal.
+    </p>
+  </footer>
+
+  <script>
+    // Sticky nav
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submit handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Message Sent';
+      btn.style.background = 'var(--gold-light)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = 'Send Message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
